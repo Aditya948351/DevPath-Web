@@ -11,9 +11,7 @@ import styles from './SearchModal.module.css';
 
 import { useDebounce } from '@/hooks/useDebounce';
 
-const STATIC_PAGES = [
-  { title: 'Home', href: '/', category: 'Navigation' },
-];
+const STATIC_PAGES = [{ title: 'Home', href: '/', category: 'Navigation' }];
 
 export default function SearchModal() {
   const router = useRouter();
