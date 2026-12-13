@@ -1,20 +1,7 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import {
-  Github,
-  Book,
-  Flag,
-  Users,
-  RefreshCw,
-  Code,
-  MessageSquare,
-  Shield,
-  HelpCircle,
-  Mail, // ← Added for Contact Us
-} from 'lucide-react';
+import { Github } from 'lucide-react';
 import logo from '@/assets/logo.webp';
 import styles from './Footer.module.css';
-import { MagneticText } from '../ui/magnetic-text';
 import { siteConfig } from '@/config/siteConfig';
 import AppStoreButtons from '../ui/AppStoreButtons';
 
@@ -22,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="w-full mt-auto py-12 border-t border-gray-200 dark:border-border bg-[var(--bg-secondary)]">
       <div className="container mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-12">
           {/* devPath */}
           <div className="flex flex-col gap-3">
             <div className="flex">
@@ -43,97 +30,13 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Resources */}
-          <div className="flex flex-col gap-3">
-            <div className="mb-1">
-              <MagneticText
-                text="RESOURCES"
-                hoverText="EXPLORE"
-                className="text-xl font-bold text-gray-900 dark:text-white"
-              />
-            </div>
-            <div className={styles.links}>
-              <Link href="/wiki" className={styles.link}>
-                <Book size={16} /> Wiki & Docs
-              </Link>
-              <Link href="/faq" className={styles.link}>
-                <HelpCircle size={16} /> FAQ
-              </Link>
-              <Link href="/flags" className={styles.link}>
-                <Flag size={16} /> Feature Flags
-              </Link>
-              <Link href="/contributors" className={styles.link}>
-                <Users size={16} /> Contributors
-              </Link>
-            </div>
-          </div>
-
-          {/* Links */}
-          <div className="flex flex-col gap-3">
-            <div className="mb-1">
-              <MagneticText
-                text="LINKS"
-                hoverText="VISIT"
-                className="text-xl font-bold text-gray-900 dark:text-white"
-              />
-            </div>
-            <div className={styles.links}>
-              <Link href="/contactus" className={styles.link}>
-                <Mail size={16} /> Contact Us
-              </Link>
-              <Link href="/complaints" className={styles.link}>
-                <MessageSquare size={16} /> Community Complaint
-              </Link>
-              <Link href="/updater" className={styles.link}>
-                <RefreshCw size={16} /> Updater
-              </Link>
-              <Link href="/source-code" className={styles.link}>
-                <Code size={16} /> Source Code
-              </Link>
-            </div>
-          </div>
-
-          {/* Legal */}
-          <div className="flex flex-col gap-3">
-            <div className="mb-1">
-              <MagneticText
-                text="LEGAL"
-                hoverText="POLICIES"
-                className="text-xl font-bold text-gray-900 dark:text-white"
-              />
-            </div>
-            <div className={styles.links}>
-              <Link href="/copyright" className={styles.link}>
-                <Shield size={16} /> Copyright Notice
-              </Link>
-              <Link href="/terms" className={styles.link}>
-                <Book size={16} /> Terms of Use
-              </Link>
-              <Link href="/privacy" className={styles.link}>
-                <Shield size={16} /> Privacy Policy
-              </Link>
-              <Link href="/guidelines" className={styles.link}>
-                <Users size={16} /> Community Guidelines
-              </Link>
-              <Link href="/license" className={styles.link}>
-                <Code size={16} /> License
-              </Link>
-              <Link href="/conduct" className={styles.link}>
-                <Flag size={16} /> Code of Conduct
-              </Link>
-            </div>
-          </div>
-
-          {/* Empty spacer */}
-          <div className="flex flex-col gap-3"></div>
-
           {/* Contact us */}
           <div className="flex flex-col gap-3">
             <p className="text-xl font-bold tracking-tighter text-gray-900 dark:text-white">
               CONTACT US
             </p>
             <a
-              aria-label="Link"
+              aria-label="Email DevPath"
               href={`mailto:${siteConfig.contact.email}`}
               className="text-sm text-cyan-400 hover:underline"
             >

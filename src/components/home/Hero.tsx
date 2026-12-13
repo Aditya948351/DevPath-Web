@@ -7,7 +7,6 @@ import Button from '../ui/Button';
 import InteractiveBackground from '../ui/InteractiveBackground';
 import styles from './Hero.module.css';
 
-const LatestEventsHighlight = dynamic(() => import('./LatestEventsHighlight'));
 import { useEffect, useState, useRef } from 'react';
 
 const HeaderScene = dynamic(() => import('@/components/3d/HeaderScene'), {
@@ -156,16 +155,6 @@ export default function Hero() {
         <div
           className={`${styles.ctas} flex flex-col sm:flex-row items-center gap-4 sm:gap-2`}
         >
-          <Link href="/signup" className="w-full sm:w-auto">
-            <Button
-              aria-label="Sign Up"
-              variant="primary"
-              icon={<ArrowRight size={20} />}
-              className="w-full sm:w-auto justify-center"
-            >
-              Sign Up
-            </Button>
-          </Link>
           <Link
             href="https://linkly.link/2WCTY"
             target="_blank"
@@ -182,11 +171,6 @@ export default function Hero() {
             </Button>
           </Link>
         </div>
-      </div>
-
-      {/* Featured Content Grid */}
-      <div className="w-full px-2 mt-12 grid grid-cols-1 gap-4 relative z-10">
-        <LatestEventsHighlight className="w-full mt-0 mb-0" />
       </div>
     </section>
   );
