@@ -13,12 +13,6 @@ import { useDebounce } from '@/hooks/useDebounce';
 
 const STATIC_PAGES = [
   { title: 'Home', href: '/', category: 'Navigation' },
-  { title: 'Pathway', href: '/pathway', category: 'Navigation' },
-  { title: 'Community', href: '/community', category: 'Navigation' },
-  { title: 'Resources', href: '/resources', category: 'Navigation' },
-  { title: 'Events', href: '/events', category: 'Navigation' },
-  { title: 'Open Source', href: '/opensource', category: 'Navigation' },
-  { title: 'Team', href: '/team', category: 'Navigation' },
 ];
 
 export default function SearchModal() {
