@@ -29,7 +29,6 @@ import { useSetSearchOpen } from '@/stores/ui-store';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/courses', label: 'Courses' },
   { href: '/pathway', label: 'Pathway' },
   { href: '/community', label: 'Community' },
   { href: '/resources', label: 'Resources' },
