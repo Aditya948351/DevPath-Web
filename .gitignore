@@ -1,4 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+﻿# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
 /backend/node_modules
@@ -78,7 +78,16 @@ firebase-debug.log*
 ui-debug.log*
 .eslintcache
 *.log
-p l a y w r i g h t - r e p o r t /  
- t e s t - r e s u l t s /  
  
 *.pdf
+
+# Untracked local-only / Playwright / PR dumps
+playwright-report/
+test-results/
+playwright.config.ts
+tests/e2e/
+scripts/
+pr_details.txt
+merged_prs.txt
+pr*.diff
+logo.png

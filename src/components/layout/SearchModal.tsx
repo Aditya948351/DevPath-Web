@@ -13,7 +13,6 @@ import { useDebounce } from '@/hooks/useDebounce';
 
 const STATIC_PAGES = [
   { title: 'Home', href: '/', category: 'Navigation' },
-  { title: 'Courses', href: '/courses', category: 'Navigation' },
   { title: 'Pathway', href: '/pathway', category: 'Navigation' },
   { title: 'Community', href: '/community', category: 'Navigation' },
   { title: 'Resources', href: '/resources', category: 'Navigation' },
