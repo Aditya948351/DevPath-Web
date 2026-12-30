@@ -11,8 +11,9 @@ import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 const navLinks = [
   { href: '#top', label: 'Home' },
-  { href: '#mission', label: 'Mission' },
-  { href: '#news', label: 'Tech Pulse' },
+  { href: '#events', label: 'Events' },
+  { href: '#apps', label: 'Apps' },
+  { href: '#verify', label: 'Verify' },
   { href: '#partners', label: 'Partners' },
 ];
 

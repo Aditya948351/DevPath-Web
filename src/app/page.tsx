@@ -5,6 +5,13 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import CookieConsent from '@/components/CookieConsent';
 
 const Mission = dynamic(() => import('@/components/home/Mission'));
+const AppsShowcase = dynamic(() => import('@/components/home/AppsShowcase'));
+const UpcomingEventsStrip = dynamic(
+  () => import('@/components/home/UpcomingEventsStrip')
+);
+const ApplyVerification = dynamic(
+  () => import('@/components/home/ApplyVerification')
+);
 const CodingNews = dynamic(() => import('@/components/home/CodingNews'));
 const PastCollaborations = dynamic(
   () => import('@/components/home/PastCollaborations')
@@ -18,7 +25,19 @@ export default function Home() {
 
       <ErrorBoundary>
         <SectionEntrance>
+          <UpcomingEventsStrip />
+        </SectionEntrance>
+
+        <SectionEntrance>
           <Mission />
+        </SectionEntrance>
+
+        <SectionEntrance>
+          <AppsShowcase />
+        </SectionEntrance>
+
+        <SectionEntrance>
+          <ApplyVerification />
         </SectionEntrance>
 
         <SectionEntrance>
