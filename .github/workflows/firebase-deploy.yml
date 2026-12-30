@@ -20,6 +20,14 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Inject app-ads.txt from Secrets
+        env:
+          APP_ADS_TXT: ${{ secrets.APP_ADS_TXT }}
+        run: |
+          if [ -n "$APP_ADS_TXT" ]; then
+            printf '%s\n' "$APP_ADS_TXT" > public/app-ads.txt
+          fi
+
       - name: Build Production App
         run: npm run build
         env:

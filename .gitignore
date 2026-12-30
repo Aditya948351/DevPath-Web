@@ -91,3 +91,6 @@ pr_details.txt
 merged_prs.txt
 pr*.diff
 logo.png
+
+# AdMob app-ads.txt (injected from GitHub Secrets during CI/CD)
+public/app-ads.txt
