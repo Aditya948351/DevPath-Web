@@ -2,17 +2,10 @@ const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL ?? 'https://devpath-website.web.app';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Space_Grotesk, Barlow_Condensed } from 'next/font/google';
-import { AuthProvider } from '@/context/AuthContext';
-import { GamificationProvider } from '@/context/GamificationContext';
-import { RealTimeProvider } from '@/context/RealTimeContext';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { ThemeProvider } from '@/components/providers/theme-provider';
-import { NotificationProvider } from '@/context/NotificationContext';
-import { SyncErrorListener } from '@/components/providers/sync-error-listener';
 import RouteAwareChrome from '@/components/layout/RouteAwareChrome';
-import 'github-markdown-css/github-markdown.css';
 import './globals.css';
-import '@/styles/resume-print.css';
 import { MotionConfig } from 'framer-motion';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -35,13 +28,12 @@ export const metadata: Metadata = {
     template: '%s | DevPath Community',
   },
   description:
-    'Join 50,000+ developers accelerating their coding skills through structured paths, real projects, and an active community.',
+    'Join 500+ developers accelerating their coding skills through collaboration, open source projects, and an active developer ecosystem.',
   keywords: [
     'DevPath',
     'Coding Community',
     'Developer Community',
-    'Learn to Code',
-    'Programming',
+    'Open Source',
     'Software Engineering',
     'Web Development',
     'App Development',
@@ -52,13 +44,6 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
   openGraph: {
     type: 'website',
@@ -66,7 +51,7 @@ export const metadata: Metadata = {
     url: APP_URL,
     title: 'DevPath Community',
     description:
-      'Join 50,000+ developers accelerating their coding skills through structured paths, real projects, and an active community.',
+      'Join 500+ developers accelerating their coding skills through collaboration, open source projects, and an active developer ecosystem.',
     siteName: 'DevPath Community',
     images: [
       {
@@ -81,9 +66,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DevPath Community',
     description:
-      'Join 50,000+ developers accelerating their coding skills through structured paths, real projects, and an active community.',
+      'Join 500+ developers accelerating their coding skills through collaboration, open source projects, and an active developer ecosystem.',
     images: ['/DevPath-logo.webp'],
-    creator: '@DevPath_Community', // Assuming handle
+    creator: '@DevPath_Community',
   },
   icons: {
     icon: '/DevPath-logo.webp',
@@ -115,7 +100,7 @@ const jsonLd = {
     'https://github.com/devpathindcommunity-india/DevPath-Web',
   ],
   description:
-    'A community of 50,000+ developers accelerating their coding skills through structured paths and real projects.',
+    'A community of developers accelerating their coding skills through collaboration and real projects.',
 };
 
 export default function RootLayout({
@@ -147,18 +132,8 @@ export default function RootLayout({
             enableSystem={false}
             disableTransitionOnChange
           >
-            <NotificationProvider>
-              <SyncErrorListener>
-                <AuthProvider>
-                  <GamificationProvider>
-                    <RealTimeProvider>
-                      <AnimatedBackground />
-                      <RouteAwareChrome>{children}</RouteAwareChrome>
-                    </RealTimeProvider>
-                  </GamificationProvider>
-                </AuthProvider>
-              </SyncErrorListener>
-            </NotificationProvider>
+            <AnimatedBackground />
+            <RouteAwareChrome>{children}</RouteAwareChrome>
           </ThemeProvider>
         </MotionConfig>
       </body>

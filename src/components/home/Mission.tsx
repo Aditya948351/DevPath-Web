@@ -1,59 +1,71 @@
 'use client';
 
 import { Users, Sparkles, Globe } from 'lucide-react';
-import styles from './Mission.module.css';
+
+const pillars = [
+  {
+    icon: Users,
+    title: 'Collaborate',
+    description:
+      'Build meaningful connections and ship impactful open-source and community projects together.',
+    accent: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
+  },
+  {
+    icon: Sparkles,
+    title: 'Innovate',
+    description:
+      'Experiment with modern stacks, share knowledge freely, and build products that solve real problems.',
+    accent: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
+  },
+  {
+    icon: Globe,
+    title: 'Lead Globally',
+    description:
+      'Empower developers across Bharat to become confident builders, maintainers, and tech leaders.',
+    accent: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+  },
+];
 
 export default function Mission() {
   return (
-    <section className={styles.mission}>
-      <div className="max-w-6xl mx-auto px-4 text-center">
-        <h2 className="text-4xl font-bold mb-2 text-foreground">Our Mission</h2>
-        {/* <p className="text-lg text-muted-foreground mb-8">हमारा मिशन</p> */}
+    <section id="mission" className="py-24 px-4 relative">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+            Our Purpose
+          </span>
+          <h2 className="font-space text-3xl sm:text-5xl font-bold text-foreground mb-5">
+            Built for Builders
+          </h2>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            To unite developers, innovators, and creators in a collaborative
+            ecosystem that fosters innovation, open knowledge, and real-world
+            engineering excellence.
+          </p>
+        </div>
 
-        <p className="text-xl text-muted-foreground max-w-4xl mx-auto mb-16 leading-relaxed">
-          To unite developers, innovators, and entrepreneurs in a collaborative
-          ecosystem that fosters innovation, knowledge sharing, and global
-          recognition of technological excellence.
-        </p>
-
-        <div className="grid md:grid-cols-3 gap-12">
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6 text-orange-600">
-              <Users size={32} />
-            </div>
-            <h3 className="text-xl font-bold mb-2 text-foreground">
-              Collaborate
-            </h3>
-            {/* <p className="text-sm text-muted-foreground mb-4">सहयोग</p> */}
-            <p className="text-muted-foreground">
-              Build meaningful connections and work together on impactful
-              projects
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mb-6 text-teal-600">
-              <Sparkles size={32} />
-            </div>
-            <h3 className="text-xl font-bold mb-2 text-foreground">Innovate</h3>
-            {/* <p className="text-sm text-muted-foreground mb-4">नवाचार</p> */}
-            <p className="text-muted-foreground">
-              Push boundaries and create solutions that matter to the world
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6 text-blue-600">
-              <Globe size={32} />
-            </div>
-            <h3 className="text-xl font-bold mb-2 text-foreground">
-              Lead Globally
-            </h3>
-            {/* <p className="text-sm text-muted-foreground mb-4">वैश्विक नेतृत्व</p> */}
-            <p className="text-muted-foreground">
-              Position our community as a leading technology innovation hub
-            </p>
-          </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.title}
+                className="group rounded-3xl border border-border/60 bg-card/50 backdrop-blur-xl p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5"
+              >
+                <div
+                  className={`w-14 h-14 rounded-2xl border flex items-center justify-center mb-6 transition-transform group-hover:scale-110 ${pillar.accent}`}
+                >
+                  <Icon size={26} />
+                </div>
+                <h3 className="font-space text-xl font-bold text-foreground mb-3">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

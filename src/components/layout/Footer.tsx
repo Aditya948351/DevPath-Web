@@ -1,53 +1,51 @@
 import Image from 'next/image';
 import { Github } from 'lucide-react';
 import logo from '@/assets/logo.webp';
-import styles from './Footer.module.css';
 import { siteConfig } from '@/config/siteConfig';
 import AppStoreButtons from '../ui/AppStoreButtons';
 
 export default function Footer() {
   return (
-    <footer className="w-full mt-auto py-12 border-t border-gray-200 dark:border-border bg-[var(--bg-secondary)]">
-      <div className="container mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-12">
-          {/* devPath */}
+    <footer className="w-full mt-auto border-t border-border/60 bg-card/40 backdrop-blur-xl py-14">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-border/50">
+          {/* Brand */}
           <div className="flex flex-col gap-3">
-            <div className="flex">
+            <div className="flex items-center gap-3">
               <Image
                 src={logo}
                 alt="DevPath Logo"
-                width={34}
-                height={34}
-                className="rounded-full"
-                style={{ marginRight: '12px' }}
+                width={36}
+                height={36}
+                className="rounded-full ring-2 ring-primary/20"
               />
-              <p className="font-bold text-3xl text-gray-900 dark:text-white">
+              <span className="font-space font-bold text-2xl text-foreground">
                 {siteConfig.name}
-              </p>
+              </span>
             </div>
-            <p className="text-sm text-gray-500 dark:text-text-muted leading-relaxed max-w-xs">
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               {siteConfig.tagline}
             </p>
           </div>
 
-          {/* Contact us */}
+          {/* Contact */}
           <div className="flex flex-col gap-3">
-            <p className="text-xl font-bold tracking-tighter text-gray-900 dark:text-white">
-              CONTACT US
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              Contact Us
             </p>
             <a
               aria-label="Email DevPath"
               href={`mailto:${siteConfig.contact.email}`}
-              className="text-sm text-cyan-400 hover:underline"
+              className="text-sm font-medium text-primary hover:underline w-fit"
             >
               {siteConfig.contact.email}
             </a>
           </div>
 
-          {/* Get the app */}
+          {/* Apps */}
           <div className="flex flex-col gap-3">
-            <p className="text-xl font-bold tracking-tighter text-gray-900 dark:text-white">
-              GET THE APP
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              Get The App
             </p>
             <AppStoreButtons
               variant="footer"
@@ -56,56 +54,37 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Copyright bar */}
-        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col gap-4 text-sm text-gray-500 dark:text-gray-400">
-          <p className="font-semibold text-gray-900 dark:text-gray-300">
-            &copy; 2026 DevPath Bharat Community. All Rights Reserved.
-          </p>
-          <p>
-            DevPath&reg; is the official developer growth community dedicated to
-            empowering developers across Bharat through learning, collaboration,
-            innovation, and open knowledge.
-          </p>
-          <p>
-            The DevPath name, logo, branding, website design, documentation, and
-            original content are protected intellectual property of the DevPath
-            Bharat Community.
-          </p>
-          <p>
-            Unauthorized use of the DevPath branding, logos, visual identity, or
-            impersonation of the official community is prohibited.
-          </p>
-          <p className="font-medium text-gray-900 dark:text-gray-300">
-            Built with ❤️ by the DevPath Community.
-          </p>
-        </div>
-        <div className={styles.bottom}>
-          <div className={styles.copyright}></div>
+        {/* Bottom Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <div className="text-center sm:text-left space-y-1">
+            <p className="font-medium text-foreground">
+              &copy; 2026 DevPath Bharat Community. All Rights Reserved.
+            </p>
+            <p>Built with ❤️ by the DevPath Community.</p>
+          </div>
 
-          <div className={styles.socials}>
-            {/* GitHub */}
+          <div className="flex items-center gap-3">
             <a
               href={siteConfig.social.github}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${styles.socialIcon} hover:scale-110 hover:text-cyan-400 transition-all`}
+              className="h-9 w-9 rounded-xl border border-border/60 bg-background/60 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-all"
               aria-label="Visit our GitHub"
             >
-              <Github size={20} />
+              <Github size={18} />
             </a>
 
-            {/* Instagram */}
             <a
               href={siteConfig.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${styles.socialIcon} hover:scale-110 hover:text-pink-500 transition-all`}
+              className="h-9 w-9 rounded-xl border border-border/60 bg-background/60 flex items-center justify-center text-muted-foreground hover:text-pink-500 hover:border-pink-500/40 transition-all"
               aria-label="Visit our Instagram"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -119,18 +98,17 @@ export default function Footer() {
               </svg>
             </a>
 
-            {/* LinkedIn */}
             <a
               href={siteConfig.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${styles.socialIcon} hover:scale-110 hover:text-blue-500 transition-all`}
+              className="h-9 w-9 rounded-xl border border-border/60 bg-background/60 flex items-center justify-center text-muted-foreground hover:text-blue-500 hover:border-blue-500/40 transition-all"
               aria-label="Visit our LinkedIn"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
